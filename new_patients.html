@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Patients | DentalCare</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2a9d8f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+           
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2a9d8f;
+        }
+
+        .nav-links a.active {
+            color: #2a9d8f;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2a9d8f;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #2a9d8f;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .login {
+            background-color: transparent;
+            border-color: #2a9d8f;
+            color: #2a9d8f;
+        }
+
+        .login:hover {
+            background-color: #2a9d8f;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .book {
+            background-color: #2a9d8f;
+            color: white;
+        }
+
+        .book:hover {
+            background-color: #21867a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .new-patients-hero {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 5rem 5%;
+            text-align: center;
+            color: #00695c;
+        }
+
+        .new-patients-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .new-patients-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            background: #2a9d8f;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #21867a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .patients-content {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: #264653;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2a9d8f;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .steps-guide {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #2a9d8f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            color: #264653;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: #2a9d8f;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            margin-bottom: 1rem;
+            padding-left: 1.8rem;
+            position: relative;
+            color: #666;
+        }
+
+        .info-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2a9d8f;
+            font-weight: bold;
+        }
+
+        .faq-section {
+            margin-bottom: 5rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            color: #264653;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+
+        .faq-question::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+
+       
+
+        .benefits-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: #e0f7fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #2a9d8f;
+            margin: 0 auto 1.5rem;
+        }
+
+        .benefit-card h3 {
+            color: #264653;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #264653;
+            color: white;
+        }
+
+        .footer p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+            
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .new-patients-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .steps-guide {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .registration-form {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .new-patients-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.95rem;
+            }
+            
+            .benefits-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        🦷 DentalCare
+    </div>
+
+    <nav class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="new_patients.html" class="active">New Patients</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="customer_login.php" class="btn login">Sign In</a>
+        <a href="appointment.php" class="btn book">Book Now</a>
+    </div>
+</header>
+
+<section class="new-patients-hero">
+    <h1>Welcome New Patients</h1>
+    <p>Your journey to better oral health starts here. We make dental care comfortable and accessible for everyone.</p>
+    <a href="customer_register.php" class="hero-btn">Register as New Patient</a>
+</section>
+
+<div class="patients-content">
+    
+    <section>
+        <h2 class="section-title">Getting Started is Easy</h2>
+        <div class="steps-guide">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Book Appointment</h3>
+                <p>Schedule your first visit online or by phone. Choose a convenient time that works for you.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Complete Forms</h3>
+                <p>Fill out new patient forms online before your visit to save time at the clinic.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>First Visit</h3>
+                <p>Meet our dental team for comprehensive examination and personalized treatment plan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-cards">
+        <div class="info-card">
+            <h3>📋 What to Bring</h3>
+            <ul>
+                <li>Valid identification (IC or passport)</li>
+                <li>Dental insurance card (if applicable)</li>
+                <li>List of current medications</li>
+                <li>Previous dental records/X-rays</li>
+                <li>Emergency contact information</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h3>⏰ Your First Visit</h3>
+            <ul>
+                <li>Complete health history review</li>
+                <li>Comprehensive oral examination</li>
+                <li>Digital X-rays if needed</li>
+                <li>Oral cancer screening</li>
+                <li>Discussion of findings and recommendations</li>
+                <li>Treatment plan and cost estimate</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h3>💰 Payment Options</h3>
+            <ul>
+                <li>Major credit/debit cards</li>
+                <li>Online banking transfer</li>
+                <li>Cash payment</li>
+                <li>Dental insurance claims</li>
+                <li>Flexible payment plans available</li>
+                <li>Corporate packages</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    How early should I arrive for my first appointment?
+                </div>
+                <div class="faq-answer">
+                    Please arrive 15 minutes before your scheduled appointment time. This allows for registration completion and any necessary paperwork. If you've already completed forms online, arrival time can be reduced to 5 minutes before.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What should I do if I have dental anxiety?
+                </div>
+                <div class="faq-answer">
+                    We understand dental anxiety is common. Please inform our staff when booking. We offer sedation options, relaxation techniques, and will ensure you're comfortable throughout your visit. Our gentle approach helps ease anxiety.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you accept dental insurance?
+                </div>
+                <div class="faq-answer">
+                    Yes, we accept most major dental insurance plans. Please bring your insurance card to your first visit. Our staff will help verify benefits and handle claims on your behalf. We also offer direct billing to insurance companies.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How long will my first appointment take?
+                </div>
+                <div class="faq-answer">
+                    Typically, a new patient appointment lasts 60-90 minutes. This includes consultation, examination, cleaning (if scheduled), and treatment planning. Complex cases may require additional time for thorough assessment.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What if I need emergency dental care?
+                </div>
+                <div class="faq-answer">
+                    We provide emergency dental services. Call our emergency line at +60 3-1234 9999 for immediate assistance. We reserve time slots daily for emergency cases and will prioritize your urgent dental needs.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section>
+        <h2 class="section-title">Benefits for New Patients</h2>
+        <div class="benefits-cards">
+            <div class="benefit-card">
+                <div class="benefit-icon">🎁</div>
+                <h3>Welcome Package</h3>
+                <p>Receive a dental care kit including toothbrush, toothpaste, floss, and oral hygiene guide.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>First Visit Discount</h3>
+                <p>15% discount on your first dental cleaning and examination when you register online.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">📅</div>
+                <h3>Priority Scheduling</h3>
+                <p>New patients get priority in appointment scheduling for urgent dental needs.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">👨‍👩‍👧</div>
+                <h3>Family Discounts</h3>
+                <p>Special rates for families registering together. Make dental care a family affair.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <p>© 2026 DentalCare Clinic. All rights reserved.</p>
+</footer>
+
+<script>
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const item = question.parentElement;
+            item.classList.toggle('active');
+        });
+    });
+
+    document.getElementById('patientForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            email: document.getElementById('patientEmail').value,
+            phone: document.getElementById('patientPhone').value,
+            birthDate: document.getElementById('birthDate').value,
+            preferredDate: document.getElementById('preferredDate').value,
+            medicalHistory: document.getElementById('medicalHistory').value,
+            reason: document.getElementById('reason').value
+        };
+        
+        if (!formData.firstName || !formData.lastName || !formData.email || !formData.phone || !formData.reason) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        alert('Thank you for registering as a new patient!\n\n' +
+              'Name: ' + formData.firstName + ' ' + formData.lastName + '\n' +
+              'Email: ' + formData.email + '\n' +
+              'We will contact you within 24 hours to confirm your appointment.\n\n' +
+              'Please check your email for registration confirmation.');
+        
+        this.reset();
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('preferredDate').min = today;
+    document.getElementById('birthDate').max = today;
+</script>
+
+</body>
+</html>

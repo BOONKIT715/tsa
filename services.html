@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | DentalCare</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2a9d8f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+           
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2a9d8f;
+        }
+
+        .nav-links a.active {
+            color: #2a9d8f;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2a9d8f;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #2a9d8f;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .login {
+            background-color: transparent;
+            border-color: #2a9d8f;
+            color: #2a9d8f;
+        }
+
+        .login:hover {
+            background-color: #2a9d8f;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .book {
+            background-color: #2a9d8f;
+            color: white;
+        }
+
+        .book:hover {
+            background-color: #21867a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .services-hero {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 5rem 5%;
+            text-align: center;
+            color: #00695c;
+        }
+
+        .services-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .services-content {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: #264653;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2a9d8f;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 2rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #2a9d8f;
+            color: white;
+            border-color: #2a9d8f;
+        }
+
+        .category-btn:hover:not(.active) {
+            border-color: #2a9d8f;
+            color: #2a9d8f;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-icon {
+            height: 200px;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #2a9d8f;
+        }
+
+        .service-info {
+            padding: 2rem;
+        }
+
+        .service-info h3 {
+            color: #264653;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2a9d8f;
+        }
+
+        .book-service {
+            background: #2a9d8f;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .book-service:hover {
+            background: #21867a;
+        }
+
+        .appointment-banner {
+            background: linear-gradient(135deg, #264653 0%, #2a9d8f 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .appointment-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .appointment-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            background: white;
+            color: #2a9d8f;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .banner-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #264653;
+            color: white;
+        }
+
+        .footer p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+            
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .services-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .appointment-banner {
+                padding: 2rem;
+            }
+            
+            .appointment-banner h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .service-price {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        🦷 DentalCare
+    </div>
+
+    <nav class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="new_patients.html">New Patients</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="customer_login.php" class="btn login">Sign In</a>
+        <a href="appointment.php" class="btn book">Book Now</a>
+    </div>
+</header>
+
+<section class="services-hero">
+    <h1>Our Dental Services</h1>
+    <p>Comprehensive dental care using modern technology and techniques for your optimal oral health.</p>
+</section>
+
+<div class="services-content">
+
+    <div class="categories">
+        <button class="category-btn active" onclick="filterServices('all')">All Services</button>
+        <button class="category-btn" onclick="filterServices('preventive')">Preventive</button>
+        <button class="category-btn" onclick="filterServices('restorative')">Restorative</button>
+        <button class="category-btn" onclick="filterServices('cosmetic')">Cosmetic</button>
+        <button class="category-btn" onclick="filterServices('specialized')">Specialized</button>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+
+        <div class="service-card" data-category="preventive">
+            <div class="service-icon">🦷</div>
+            <div class="service-info">
+                <h3>Dental Check-up & Cleaning</h3>
+                <p>Comprehensive oral examination and professional cleaning to maintain healthy teeth and gums. Includes scaling, polishing, and oral hygiene instructions.</p>
+                <div class="service-price">
+                    <span class="price">RM 80-150</span>
+                    <a href="appointment.php" class="book-service">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="service-card" data-category="restorative">
+            <div class="service-icon">🦷</div>
+            <div class="service-info">
+                <h3>Tooth Filling</h3>
+                <p>Treatment of cavities using tooth-colored composite materials. Restores tooth function and prevents further decay.</p>
+                <div class="service-price">
+                    <span class="price">RM 120-250</span>
+                    <a href="appointment.php" class="book-service">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="service-card" data-category="cosmetic">
+            <div class="service-icon">🦷</div>
+            <div class="service-info">
+                <h3>Teeth Whitening</h3>
+                <p>Professional teeth whitening treatment for a brighter, more confident smile. Safe and effective results.</p>
+                <div class="service-price">
+                    <span class="price">RM 300-600</span>
+                    <a href="appointment.php" class="book-service">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="service-card" data-category="restorative">
+            <div class="service-icon">🦷</div>
+            <div class="service-info">
+                <h3>Dental Crown</h3>
+                <p>Custom-made crown to restore damaged teeth. Provides strength and protection for compromised teeth.</p>
+                <div class="service-price">
+                    <span class="price">RM 500-1200</span>
+                    <a href="appointment.php" class="book-service">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="service-card" data-category="specialized">
+            <div class="service-icon">🦷</div>
+            <div class="service-info">
+                <h3>Tooth Extraction</h3>
+                <p>Safe removal of damaged or problematic teeth. Performed with minimal discomfort and proper aftercare guidance.</p>
+                <div class="service-price">
+                    <span class="price">RM 150-400</span>
+                    <a href="appointment.php" class="book-service">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" data-category="specialized">
+            <div class="service-icon">🦷</div>
+            <div class="service-info">
+                <h3>Root Canal Treatment</h3>
+                <p>Save infected teeth through advanced root canal therapy. Preserves natural teeth and relieves pain.</p>
+                <div class="service-price">
+                    <span class="price">RM 400-800</span>
+                    <a href="appointment.php" class="book-service">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="appointment-banner">
+        <h2>Ready for a Healthier Smile?</h2>
+        <p>Book your appointment today and experience quality dental care from our expert team.</p>
+        <a href="appointment.php" class="banner-btn">Schedule Appointment</a>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2026 DentalCare Clinic. All rights reserved.</p>
+</footer>
+
+<script>
+
+    function filterServices(category) {
+        const services = document.querySelectorAll('.service-card');
+        const buttons = document.querySelectorAll('.category-btn');
+
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.textContent.toLowerCase().includes(category) || 
+                (category === 'all' && btn.textContent === 'All Services')) {
+                btn.classList.add('active');
+            }
+        });
+        
+
+        services.forEach(service => {
+            if (category === 'all' || service.dataset.category === category) {
+                service.style.display = 'block';
+                setTimeout(() => {
+                    service.style.opacity = '1';
+                    service.style.transform = 'translateY(0)';
+                }, 100);
+            } else {
+                service.style.opacity = '0';
+                service.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    service.style.display = 'none';
+                }, 300);
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
